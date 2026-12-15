@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { TextReveal } from "./components/ui/text-reveal";
 
 const DONATE_URL =
@@ -54,6 +55,18 @@ const results = [
 ];
 
 export default function App() {
+  const footerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { el.classList.add("inview"); io.disconnect(); } },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <header className="masthead">
@@ -223,13 +236,14 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="footer-bars" aria-hidden="true">
-          {Array.from({ length: 24 }, (_, i) => (
-            <span key={i} style={{ "--i": i } as React.CSSProperties} />
+      <footer className="footer" ref={footerRef}>
+        <p className="footer-ghost" aria-hidden="true">
+          {"inner freedom".split("").map((c, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {c === " " ? "\u00a0" : c}
+            </span>
           ))}
-          <span className="footer-sun" />
-        </div>
+        </p>
         <div className="container">
           <p className="footer-line">
             No one is only the worst thing
