@@ -199,14 +199,50 @@ section .lead {
 /* Footer statement */
 .footer {
   padding-block: var(--section-gap-s) var(--space-2xl);
-  border-top: 2px solid var(--color-accent);
+  border-top: 1px solid var(--color-rule, #e5ddd2);
+  overflow: hidden;
+}
+.footer-bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 7rem;
+  margin-bottom: var(--space-xl);
+}
+.footer-bars span:not(.footer-sun) {
+  flex: 1;
+  height: 100%;
+  border-left: 2px solid var(--color-ink, #252525);
+  opacity: calc(0.55 - var(--i) * 0.022);
+  transform: translateX(calc(var(--i) * var(--i) * 0.35px));
+}
+.footer-sun {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 3.25rem;
+  height: 1.625rem;
+  border-radius: 3.25rem 3.25rem 0 0;
+  background: var(--color-accent);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+}
+.footer-line em {
+  color: var(--color-accent);
+  font-style: italic;
 }
 .footer-line {
   font-family: var(--font-display);
-  font-size: var(--text-section);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 300;
   letter-spacing: var(--tracking-display);
   line-height: 1.1;
-  max-width: 24ch;
+  max-width: none;
   text-wrap: balance;
   margin-bottom: var(--space-xl);
 }

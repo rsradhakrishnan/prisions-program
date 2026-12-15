@@ -224,16 +224,31 @@ export default function App() {
       </main>
 
       <footer className="footer">
+        <div className="footer-bars" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties} />
+          ))}
+          <span className="footer-sun" />
+        </div>
         <div className="container">
           <p className="footer-line">
-            No one is only the worst thing they have done
+            No one is only the worst thing
+            <br />
+            they have <em>done</em>
           </p>
+          <nav className="footer-links" aria-label="Footer">
+            <a href={DONATE_URL}>Donate</a>
+            <a href={PROGRAM_URL}>prisonprogram.org</a>
+            <a href="https://www.youtube.com/watch?v=GzCjEzg6qXk">
+              Watch the film
+            </a>
+          </nav>
           <p className="footer-meta">
             Prison Program, a program of the International Association for
             Human Values. Content from us.iahv.org and prisonprogram.org.
           </p>
           <p className="footer-meta" data-credits>
-            Photographs:{" "}
+            Photograph:{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Polygonal_sandstone_and_limestone_wall.jpg">
               Joselodos (CC0, Wikimedia Commons)
             </a>
