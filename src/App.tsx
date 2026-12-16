@@ -103,16 +103,14 @@ export default function App() {
             <div
               className="hero-photo"
               data-slot="hero"
-              data-alt="A Prison Program course in session: participants seated, eyes closed, breathing together"
+              data-alt="Participants' hands stacked together at the end of a Prison Program course"
             >
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Polygonal_sandstone_and_limestone_wall.jpg/1280px-Polygonal_sandstone_and_limestone_wall.jpg"
-                srcSet="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Polygonal_sandstone_and_limestone_wall.jpg/960px-Polygonal_sandstone_and_limestone_wall.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Polygonal_sandstone_and_limestone_wall.jpg/1280px-Polygonal_sandstone_and_limestone_wall.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Polygonal_sandstone_and_limestone_wall.jpg/1920px-Polygonal_sandstone_and_limestone_wall.jpg 1920w"
-                sizes="(max-width: 60rem) 100vw, 55vw"
-                width={12000}
-                height={8000}
+                src="https://www.prisonprogram.org/wp-content/uploads/2017/12/4thSlideJuvyHands.jpg"
+                width={2048}
+                height={1536}
                 fetchPriority="high"
-                alt="A dry laid wall of pale limestone blocks filling the frame in flat light"
+                alt="Participants' hands stacked together at the end of a Prison Program course"
               />
             </div>
           </div>
@@ -262,11 +260,7 @@ export default function App() {
             Human Values. Content from us.iahv.org and prisonprogram.org.
           </p>
           <p className="footer-meta" data-credits>
-            Photograph:{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Polygonal_sandstone_and_limestone_wall.jpg">
-              Joselodos (CC0, Wikimedia Commons)
-            </a>
-            , standing in until course photography is available.
+            Photograph from prisonprogram.org, the program's own site.
           </p>
         </div>
       </footer>
